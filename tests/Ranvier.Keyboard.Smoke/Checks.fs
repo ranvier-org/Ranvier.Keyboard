@@ -79,9 +79,24 @@ let run () : (string * bool) list =
     let escEv =
         SmokeKeyboardEvent ("Escape", "Escape", false, false, false, false, false)
 
+    let physicalCode code =
+        KeyboardEvent.physicalCode (SmokeKeyboardEvent ("", code, false, false, false, false, false))
+
     let parsed = KeyChord.parse "<leader>ff<C-k><C-S-x>3G* :"
 
     [
+        "DOM physicalCode validates unknown codes and maps legacy OS aliases",
+        physicalCode "VendorFoo" = PhysicalKeyCode.UnidentifiedCode
+        && physicalCode "OSLeft" = PhysicalKeyCode.MetaLeft
+        && physicalCode "OSRight" = PhysicalKeyCode.MetaRight
+        "KeyChord.parse preserves tags and unmatched opening brackets with combining marks",
+        KeyChord.parse "<C-k><<\u0301x" =
+            [
+                KeyChord.ctrl "k"
+                KeyChord.ofChar '<'
+                KeyChord.ofKey "<\u0301"
+                KeyChord.ofChar 'x'
+            ]
         "PhysicalKeyCode round-trips KeyA and IntlBackslash",
         PhysicalKeyCode.ofW3cCode "KeyA" = PhysicalKeyCode.KeyA
         && PhysicalKeyCode.toW3cCode PhysicalKeyCode.KeyA = "KeyA"

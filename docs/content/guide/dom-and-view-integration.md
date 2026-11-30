@@ -1,6 +1,6 @@
 ---
 title: DOM & Ranvier.View adapter
-description: Decode Ranvier.Dom.KeyboardEvent with zero string-switch overhead in browser fickl apps and minimal interop in native Ranvier.View.WebCore hosts.
+description: Decode Ranvier.Dom.KeyboardEvent with validated physical key codes in browser fickl apps and minimal interop in native Ranvier.View.WebCore hosts.
 order: 5
 ---
 
@@ -26,7 +26,7 @@ All six functions are total and null-safe (returning `UnidentifiedCode`, `KeyMod
 ### Why use `KeyboardEvent` instead of reading `ev.key` directly?
 
 1. **Guarded `AltGraph` interop on native WebCore hosts**: Querying `ev.getModifierState "AltGraph"` on every keystroke crosses the native WebCore P/Invoke boundary and pins the `"AltGraph"` string. `KeyboardEvent.modifiers` checks `if ev.altKey || ev.ctrlKey` first — so plain typing, `Shift`+letter, and `Meta` shortcuts never call `getModifierState`.
-2. **Zero-cost `ev.code` in `fickl` JavaScript**: Under `FABLE_COMPILER`, `KeyboardEvent.physicalCode` is an `inline` function that normalizes `""` -> `UnidentifiedCode` and legacy `"OSLeft"` / `"OSRight"` -> `MetaLeft` / `MetaRight`, then unboxes `ev.code` directly as `PhysicalKeyCode` (`[<StringEnum>]`) with no lookup table in the JS bundle.
+2. **Physical key validation**. Both targets decode `ev.code` with `PhysicalKeyCode.ofW3cCode`. Unknown or empty codes map to `UnidentifiedCode`, and legacy `OSLeft` and `OSRight` map to `MetaLeft` and `MetaRight`.
 3. **SIMD `ev.key` & `ev.code` classification on `.NET`**: Native WebCore key events decode `ev.key` and `ev.code` via the SIMD span tables in `Ranvier.Keyboard` and normalize `Shift` + printable characters and Windows `Ctrl+Alt` -> `AltGraph` in one pass.
 4. **Fast `Escape` short-circuit (`KeyboardEvent.isEscape`)**: Checks `!ctrlKey && !altKey && !shiftKey && !metaKey && (ev.key = "Escape" || ev.key = "Esc")` with zero allocations and without calling `getModifierState`.
 

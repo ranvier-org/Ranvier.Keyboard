@@ -4,9 +4,9 @@ Shared DOM `KeyboardEvent` adapter (`namespace Ranvier.Keyboard.Dom`, assembly `
 
 ## What This Adapter Contains
 
-`Ranvier.Keyboard.Dom.KeyboardEvent` provides six zero-overhead functions over `Ranvier.Dom.KeyboardEvent`:
+`Ranvier.Keyboard.Dom.KeyboardEvent` provides six functions over `Ranvier.Dom.KeyboardEvent`:
 
-- `KeyboardEvent.physicalCode (ev: KeyboardEvent) : PhysicalKeyCode` — under `fickl`, an `inline` zero-cost read of `ev.code` (normalizing `""`/`null` to `UnidentifiedCode` and legacy `"OSLeft"`/`"OSRight"` to `MetaLeft`/`MetaRight`); on `.NET`, SIMD `PhysicalKeyCode.ofW3cCode`.
+- `KeyboardEvent.physicalCode (ev: KeyboardEvent) : PhysicalKeyCode` validates W3C codes on both targets, maps legacy `OSLeft` and `OSRight` to `MetaLeft` and `MetaRight`, and returns `UnidentifiedCode` for missing or unknown codes.
 - `KeyboardEvent.modifiers (ev: KeyboardEvent) : KeyModifiers` — reads `ctrlKey`, `altKey`, `shiftKey`, `metaKey`, and **only calls `ev.getModifierState "AltGraph"` when `altKey || ctrlKey`**, avoiding P/Invoke / `GCHandle` string pinning overhead on unmodified keystrokes in native WebCore hosts.
 - `KeyboardEvent.logicalKey (ev: KeyboardEvent) : LogicalKey` — parses `ev.key` into `LogicalKey`.
 - `KeyboardEvent.toKeyChord (ev: KeyboardEvent) : KeyChord` — normalizes `ev` into a 30-bit packed `KeyChord` (including Shift+ASCII and Windows `Ctrl+Alt` -> `AltGraph` normalization).

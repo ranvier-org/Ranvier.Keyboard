@@ -823,18 +823,7 @@ module KeyChord =
         then
             2
         else
-            // Slice minimal window around idx for StringInfo on non-ASCII cluster
-            let rem = span.Slice (idx)
-            let mutable window = 2
-
-            while window < rem.Length
-                  && (rem[window] >= '\u0300'
-                      || Char.IsSurrogate rem[window]
-                      || rem[window - 1] = '\u200D') do
-                window <- min rem.Length (window + 4)
-
-            let sub = rem.Slice(0, min rem.Length (window + 2)).ToString()
-            Grapheme.nextClusterLength sub 0
+            Globalization.StringInfo.GetNextTextElementLength (span.Slice idx)
 
     /// <summary>Scalar reference implementation of Vim chord sequence parsing into an array.</summary>
     let parseArrayScalar (seq: ReadOnlySpan<char>) : KeyChord array =
@@ -842,10 +831,11 @@ module KeyChord =
             [||]
         else
             let chords = ResizeArray<KeyChord>(seq.Length)
+            let mutable noMoreCloseBracket = false
             let mutable i = 0
 
             while i < seq.Length do
-                if seq[i] = '<' then
+                if seq[i] = '<' && not noMoreCloseBracket then
                     let relClose = seq.Slice(i + 1).IndexOf('>')
 
                     if relClose >= 0 then
@@ -853,6 +843,7 @@ module KeyChord =
                         chords.Add (parseTagString tag)
                         i <- i + relClose + 2
                     else
+                        noMoreCloseBracket <- true
                         let clusterLen = nextClusterLenSpan seq i
 
                         if clusterLen = 1 then
@@ -907,6 +898,7 @@ module KeyChord =
             else
                 let chords = ResizeArray<KeyChord>(totalLen)
                 let lut = asciiChordLut
+                let mutable noMoreCloseBracket = false
                 let mutable i = 0
 
                 for k = 0 to firstRun - 1 do
@@ -932,7 +924,7 @@ module KeyChord =
                             )
 
                         i <- i + asciiRun
-                    elif seq[i] = '<' then
+                    elif seq[i] = '<' && not noMoreCloseBracket then
                         let relClose = seq.Slice(i + 1).IndexOf('>')
 
                         if relClose >= 0 then
@@ -940,6 +932,7 @@ module KeyChord =
                             chords.Add (parseTagString tag)
                             i <- i + relClose + 2
                         else
+                            noMoreCloseBracket <- true
                             let clusterLen = nextClusterLenSpan seq i
 
                             if clusterLen = 1 then
@@ -971,12 +964,13 @@ module KeyChord =
 #else
             let chords = ResizeArray<KeyChord>(seq.Length)
             let lut = asciiChordLut
+            let mutable noMoreCloseBracket = false
             let mutable i = 0
 
             while i < seq.Length do
                 let c = seq[i]
 
-                if c = '<' then
+                if c = '<' && not noMoreCloseBracket then
                     let closeIdx = seq.IndexOf ('>', i + 1)
 
                     if closeIdx >= 0 then
@@ -984,6 +978,7 @@ module KeyChord =
                         chords.Add (parseTagString tag)
                         i <- closeIdx + 1
                     else
+                        noMoreCloseBracket <- true
                         let clusterLen = Grapheme.nextClusterLength seq i
 
                         if clusterLen = 1 then

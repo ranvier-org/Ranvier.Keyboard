@@ -1,36 +1,17 @@
 namespace Ranvier.Keyboard.Dom
 
-open System
 open Ranvier.Keyboard
 
-/// <summary>Zero-overhead adapters decoding Ranvier.Dom.KeyboardEvent into Ranvier.Keyboard values.</summary>
+/// <summary>Adapters decoding Ranvier.Dom.KeyboardEvent into Ranvier.Keyboard values.</summary>
 [<RequireQualifiedAccess>]
 module KeyboardEvent =
 
-#if FABLE_COMPILER
-    /// <summary>Reads ev.code as a PhysicalKeyCode with zero string-switch overhead in JavaScript.</summary>
-    let inline physicalCode (ev: Ranvier.Dom.KeyboardEvent) : PhysicalKeyCode =
-        if isNull ev then
-            PhysicalKeyCode.UnidentifiedCode
-        else
-            let code = ev.code
-
-            if String.IsNullOrEmpty code then
-                PhysicalKeyCode.UnidentifiedCode
-            elif code = "OSLeft" then
-                PhysicalKeyCode.MetaLeft
-            elif code = "OSRight" then
-                PhysicalKeyCode.MetaRight
-            else
-                unbox<PhysicalKeyCode> code
-#else
-    /// <summary>Parses ev.code into a PhysicalKeyCode using SIMD W3C code lookup.</summary>
+    /// <summary>Decodes ev.code using the validated W3C physical key parser.</summary>
     let physicalCode (ev: Ranvier.Dom.KeyboardEvent) : PhysicalKeyCode =
         if isNull ev then
             PhysicalKeyCode.UnidentifiedCode
         else
             PhysicalKeyCode.ofW3cCode ev.code
-#endif
 
     /// <summary>
     /// Reads modifier flags from ev, querying getModifierState("AltGraph") only when altKey or ctrlKey is active
