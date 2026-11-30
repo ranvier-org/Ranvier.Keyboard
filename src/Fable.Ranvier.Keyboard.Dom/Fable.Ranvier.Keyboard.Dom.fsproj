@@ -8,7 +8,7 @@
     <PackageId>Fable.Ranvier.Keyboard.Dom</PackageId>
     <PackageId Condition="'$(RanvierTrace)' == 'true'">Fable.Ranvier.Keyboard.Dom.Traced</PackageId>
     <Title>Fable.Ranvier.Keyboard.Dom</Title>
-    <Description>Fable (fickl) browser DOM adapter bridging Ranvier.Dom.KeyboardEvent (from Fable.Ranvier.Dom) to Ranvier.Keyboard with zero-cost StringEnum physical key reads and lazy AltGraph modifier queries. Use in browser fickl apps; use Ranvier.Keyboard.Dom on native .NET / Ranvier.View.WebCore hosts, or Ranvier.Keyboard alone when no DOM dependency is needed.</Description>
+    <Description>Fable (fickl) browser DOM adapter bridging Ranvier.Dom.KeyboardEvent (from Fable.Ranvier.Dom) to Ranvier.Keyboard with validated physical key reads and lazy AltGraph modifier queries. Use in browser fickl apps; use Ranvier.Keyboard.Dom on native .NET / Ranvier.View.WebCore hosts, or Ranvier.Keyboard alone when no DOM dependency is needed.</Description>
     <Description Condition="'$(RanvierTrace)' == 'true'">The traced build of Fable.Ranvier.Keyboard.Dom: Fable browser Ranvier.Dom.KeyboardEvent adapter for Ranvier.Keyboard. Depends on Ranvier.Keyboard.Traced and Fable.Ranvier.Dom.Traced.</Description>
     <PackageTags>keyboard;dom;events;keychord;fable;w3c;ranvier;fsharp</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
