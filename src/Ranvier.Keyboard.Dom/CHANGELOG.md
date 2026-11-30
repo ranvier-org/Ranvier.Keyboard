@@ -1,5 +1,5 @@
 ---
-last_commit_released: a1c10f51f4aa36081bee038d0d88e1d9c82f59f7
+last_commit_released: ce6fcaf86f30f9ac46f71f54234204049b01c83f
 include:
   - ../Ranvier.Keyboard/
   - ../Fable.Ranvier.Keyboard.Dom/
@@ -18,6 +18,18 @@ updaters:
 # Changelog
 
 This changelog is generated from conventional commits by [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
+
+## 0.3.0 - 2026-11-30
+
+### ⚡ Performance Improvements
+
+* *(keyboard)* Validate Fable physicalCode, zero-alloc grapheme span parsing, and bump Dom to 0.1.2 (#16) ([ce6fcaf](https://github.com/ranvier-org/Ranvier.Keyboard/commit/ce6fcaf86f30f9ac46f71f54234204049b01c83f))
+
+### 🔗 Dependencies
+
+* `src/Ranvier.Keyboard` updated to 0.3.0
+
+<strong><small>[View changes on Github](https://github.com/ranvier-org/Ranvier.Keyboard/compare/a1c10f51f4aa36081bee038d0d88e1d9c82f59f7..ce6fcaf86f30f9ac46f71f54234204049b01c83f)</small></strong>
 
 ## 0.2.1 - 2026-11-27
 
