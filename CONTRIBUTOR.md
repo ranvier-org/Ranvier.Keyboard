@@ -27,7 +27,14 @@ merging and preserve the conventional PR title as the squash commit subject.
 
 ## Before opening a pull request
 
-Use `dotnet fsi --exec build.fsx -- dev setup` to restore the pinned tools and projects. Run `dotnet fsi --exec build.fsx -- ci` for the local equivalent of the CI gates. Individual checks use `test --group dotnet`, `fable` or `aot`; bare `test` runs all three:
+Use `./build.sh` from Bash and `.\build.cmd` from Windows command prompt or PowerShell.
+The first invocation needs Python, the .NET SDK, and the platform's NativeAOT toolchain.
+Subsequent invocations reuse the native command until its inputs change.
+Run `./build.sh --schema` to list commands or `./build.sh tui` for the interactive interface.
+
+Use `./build.sh dev setup` to restore the pinned tools and projects. Run `./build.sh ci` for the
+local equivalent of the CI gates. Individual checks use `test --group dotnet`, `fable` or `aot`;
+bare `test` runs all three:
 
 - `dotnet`: runs `tests/Ranvier.Keyboard.Tests` in both untraced and `-p:RanvierTrace=true` configurations.
 - `fable`: compiles `fable/Ranvier.Keyboard.Smoke.Fable` with `dotnet fickl` (`--noCache`) and runs the generated JavaScript under Node.js.
@@ -36,19 +43,19 @@ Use `dotnet fsi --exec build.fsx -- dev setup` to restore the pinned tools and p
 Build and link-check the documentation site with:
 
 ```bash
-dotnet fsi --exec build.fsx -- docs
+./build.sh docs
 ```
 
 Pass `--watch` to serve live previews locally.
 
 For changes spanning this repository and `Ranvier` (`Ranvier.Dom` / `Fable.Ranvier.Dom`), use
-`dotnet fsi --exec build.fsx -- dev local [--ranvier-root <path>]`. This clones a missing
+`./build.sh dev local [--ranvier-root <path>]`. This clones a missing
 sibling checkout and enables project references using ignored `Local.Build.props`.
 `dev packages` returns to pinned published NuGet references. CI always validates against
 published packages.
 
-Use `dotnet fsi --exec build.fsx -- format` to apply Fantomas formatting, and
-`dotnet fsi --exec build.fsx -- format --dry-format` to verify it without rewriting files.
+Use `./build.sh format` to apply Fantomas formatting, and
+`./build.sh format --dry-format` to verify it without rewriting files.
 
 ## EasyBuild release requirements
 

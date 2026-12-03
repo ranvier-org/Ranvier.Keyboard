@@ -26,3 +26,4 @@ test-results/
 /.config/.tool-restore/
 /dist/
 /bin/
+/.artifacts/build/

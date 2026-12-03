@@ -43,7 +43,9 @@ The final operation calls `KeyChord.ofLogical` once. That preserves Keyboard's h
 
 ## Reproduce
 
-Run `pwsh -File experiments/ChordExpressions/measure-packaged.ps1 -Version 0.2.0` on Windows x64 to benchmark the NuGet API in an isolated package cache. The script verifies package provenance, checks allocations and compares the JIT instruction listing with both direct baselines.
+Run `./build.cmd measure-packaged --version 0.2.0` on Windows x64 to benchmark the NuGet API in an
+isolated package cache. The command verifies package provenance, checks allocations and compares the
+JIT instruction listing with both direct baselines.
 
 Run from the Ranvier.Keyboard root in PowerShell. The probe prints case, ns/chord, current-thread allocation delta and checksum.
 
