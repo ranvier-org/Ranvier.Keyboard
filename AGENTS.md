@@ -2,6 +2,11 @@
 
 ## Repository
 
+Use `./build.sh` from Bash and `.\build.cmd` from Windows command prompt or PowerShell.
+The first invocation needs Python, the .NET SDK, and the platform's NativeAOT toolchain.
+Subsequent invocations reuse the native command until its inputs change.
+Run `./build.sh --schema` to list commands or `./build.sh tui` for the interactive interface.
+
 `Ranvier.Keyboard` holds DOM-free keyboard primitives and `Ranvier.Dom.KeyboardEvent` adapters for `.NET` (`net10.0`, `net8.0`, NativeAOT) and Fable (`fickl`).
 
 - `src/Ranvier.Keyboard`: DOM-free keyboard model (`IsoAndW3cKeys.fs`, `UnicodeAndControl.fs`, `DeadKeysAndDigraphs.fs`, `KeyChord.fs`), packed with its Fable sources.
@@ -10,7 +15,8 @@
 - `tests/Ranvier.Keyboard.Tests`: the Expecto unit test suite, run untraced and traced.
 - `tests/Ranvier.Keyboard.Smoke/Checks.fs`: reflection-free checks compiled by `tests/Ranvier.Keyboard.AotSmoke` (NativeAOT) and `fable/Ranvier.Keyboard.Smoke.Fable` (fickl under Node).
 
-Every package also packs as `<PackageId>.Traced` with `-p:RanvierTrace=true`. Always pass `--exec` when invoking `dotnet fsi` (`dotnet fsi --exec build.fsx -- ci`).
+Every package also packs as `<PackageId>.Traced` with `-p:RanvierTrace=true`. Run repository checks
+with `./build.sh ci` (Windows `./build.cmd ci` ).
 
 ## Library constraints
 
@@ -20,4 +26,5 @@ Every package also packs as `<PackageId>.Traced` with `-p:RanvierTrace=true`. Al
 
 ## Before reporting work as done
 
-`dotnet fsi --exec build.fsx -- ci` runs every gate (`fantomas --check`, `.NET` untraced and traced tests, `fickl` Node smoke, `NativeAOT` publish and execution, and `.nupkg` verification).
+`./build.sh ci` runs every gate (`fantomas --check`, `.NET` untraced and traced tests, `fickl` Node
+smoke, `NativeAOT` publish and execution, and `.nupkg` verification).

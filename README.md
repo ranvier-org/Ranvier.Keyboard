@@ -44,10 +44,18 @@ Every package also ships a `.Traced` twin (`Ranvier.Keyboard.Traced`, `Ranvier.K
 
 ## Development
 
+Use `./build.sh` from Bash and `.\build.cmd` from Windows command prompt or PowerShell.
+The first invocation needs Python, the .NET SDK, and the platform's NativeAOT toolchain.
+Subsequent invocations reuse the native command until its inputs change.
+Run `./build.sh --schema` to list commands or `./build.sh tui` for the interactive interface.
+
 ```bash
-dotnet fsi --exec build.fsx -- dev setup
-dotnet fsi --exec build.fsx -- ci
-dotnet fsi --exec build.fsx -- docs
+./build.sh dev setup
+./build.sh ci
+./build.sh docs
 ```
 
-`dev local` switches `Ranvier.Dom` / `Fable.Ranvier.Dom` to project references against a sibling `../Ranvier` checkout; `dev packages` returns to the published NuGet packages pinned in `Directory.Build.props`. Individual CI shards run via `dotnet fsi --exec build.fsx -- test --group dotnet`, `fable`, or `aot`. Pass `--watch` to `docs` to serve live documentation previews locally.
+`dev local` switches `Ranvier.Dom` / `Fable.Ranvier.Dom` to project references against a sibling
+`../Ranvier` checkout; `dev packages` returns to the published NuGet packages pinned in
+`Directory.Build.props`. Individual CI shards run via `./build.sh test --group dotnet`, `fable`, or
+`aot`. Pass `--watch` to `docs` to serve live documentation previews locally.

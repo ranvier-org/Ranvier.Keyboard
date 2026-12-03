@@ -28,8 +28,9 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
+      - uses: ./.github/actions/cache-build
       - name: Generate and link-check documentation
-        run: dotnet fsi --exec build.fsx -- docs
+        run: ./build.sh docs
       - name: Upload documentation artifact
         uses: actions/upload-artifact@v7
         with:

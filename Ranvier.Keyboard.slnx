@@ -11,7 +11,7 @@
     <File Path="CONTRIBUTOR.md" />
   </Folder>
   <Folder Name="/Build/">
-    <File Path="build.fsx" />
+    <Project Path="Build/Build.fsproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Ranvier.Keyboard/Ranvier.Keyboard.fsproj" />
